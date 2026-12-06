@@ -1,0 +1,33 @@
+{
+  "name": "second-ear",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Second Ear: a live phone-call coach that whispers to the caller only, via Twilio Conference coaching + ConversationRelay.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "setup-twilio": "tsx scripts/setup-twilio.ts",
+    "call-me": "tsx scripts/call-me.ts",
+    "simulate": "tsx scripts/simulate.ts",
+    "tunnel": "pnpm dlx cloudflared tunnel --url http://localhost:${PORT:-3100}",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@twilio/voice-sdk": "2.19.0",
+    "express": "^5.3.0",
+    "twilio": "^6.3.1",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,64 @@
+# Podman quadlet (rootless): copy to ~/.config/containers/systemd/second-ear.container
+# then: systemctl --user daemon-reload && systemctl --user start second-ear
+# (network-online.target is a system unit and has no effect in a user unit, so it is not used.)
+[Unit]
+Description=Second Ear (Twilio live call coach)
+
+[Container]
+ContainerName=second-ear
+Image=localhost/second-ear:latest
+Network=pasta
+# Only nginx on this host reaches the app; Cloudflare -> nginx :443 -> 127.0.0.1:3100.
+PublishPort=127.0.0.1:3100:3100
+
+# Map the host user to the image's `node` user (uid/gid 1000) so it can read/write %h/second-ear/data.
+UserNS=keep-id:uid=1000,gid=1000
+DropCapability=ALL
+NoNewPrivileges=true
+
+# Non-secret settings (TWILIO_ACCOUNT_SID, TWILIO_NUMBER, TwiML App SIDs, limits).
+EnvironmentFile=%h/second-ear/second-ear.env
+Environment=NODE_ENV=production
+Environment=PORT=3100
+Environment=PUBLIC_HOST=second-ear.bayutrisnapati.my.id
+Environment=KILL_SWITCH_FILE=/app/data/.second-ear-disabled
+# Receipts (/r/<code>) survive restarts on the data volume.
+Environment=RECEIPT_DIR=/app/data/receipts
+# Trust X-Real-IP from any peer: the port is published on 127.0.0.1 only (nginx), and with pasta
+# the proxy may not appear as loopback inside the container. See deploy/README.md.
+Environment=TRUST_PROXY=1
+# Daily cost budget and call limiter counters (total, per number, browser, per IP) survive restarts
+# on the data volume. A corrupt file fails closed (calls refused until 00:00 UTC; delete it to reopen).
+Environment=BUDGET_FILE=/app/data/budget.json
+Environment=LIMITS_FILE=/app/data/limits.json
+
+# Secrets come from `podman secret create` (never in files or the image).
+Secret=second-ear-twilio-token,type=env,target=TWILIO_AUTH_TOKEN
+Secret=second-ear-anthropic-key,type=env,target=ANTHROPIC_API_KEY
+# "Call from browser" (M6): API key secret that signs Voice access tokens. TWILIO_API_KEY_SID and
+# TWIML_APP_BROWSER_SID go in second-ear.env. Create the secret BEFORE starting the unit (see
+# deploy/README.md); a missing podman secret stops the container from starting.
+Secret=second-ear-twilio-api-secret,type=env,target=TWILIO_API_KEY_SECRET
+# Cloudflare Turnstile secret: REQUIRED for the browser button in production (NODE_ENV=production;
+# without it the button stays off). TURNSTILE_SITE_KEY goes in second-ear.env. Uncomment after
+# `podman secret create second-ear-turnstile -` (deploy/README.md §8), since a missing secret blocks startup.
+# Secret=second-ear-turnstile,type=env,target=TURNSTILE_SECRET
+
+# Kill switch without restart: touch ~/second-ear/data/.second-ear-disabled (remove to resume).
+Volume=%h/second-ear/data:/app/data:Z
+
+# Health check lives here: `podman build` makes OCI images, which drop the Containerfile HEALTHCHECK.
+HealthCmd=node -e "fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
+HealthInterval=30s
+HealthTimeout=5s
+HealthStartPeriod=20s
+HealthRetries=3
+HealthOnFailure=restart
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=120
+
+[Install]
+WantedBy=default.target

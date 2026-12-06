@@ -1,0 +1,13 @@
+.env
+node_modules
+.second-ear-disabled
+data/
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.bak*
+dist/
+.vitest-cache/
+.vite/
+coverage/

@@ -1,0 +1,9 @@
+.git
+node_modules
+.env
+.env.*
+!.env.example
+.second-ear-disabled
+deploy
+test
+*.log
