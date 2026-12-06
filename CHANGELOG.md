@@ -5,6 +5,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog, vers
 ## [Unreleased]
 
 ### Changed
+- Metadata repository (`repository`, `homepage`, `bugs`) ditambahkan ke `package.json` dan URL repo publik `https://github.com/Akar-Samudra-Artifisial/second-ear` diisi di `docs/devpost-submission.md`.
 - Data uji pribadi (nomor HP, TwiML App SID) diganti nilai fiktif; `.gitignore` diperluas (`.env.*`, `.DS_Store`, log, backup, artefak build/cache).
 - Kartu privasi di landing kini sesuai kode: Second Ear tidak merekam/menyimpan audio panggilan (Twilio dan layanan AI memproses audio/teks secara live; yang disimpan adalah tanda terima berisi transkrip dan ringkasan), dan tidak lagi menjanjikan disclosure AI otomatis (lawan bicara adalah bot AI Dana; panggilan ke pihak nyata belum dirilis). README mencantumkan latensi terukur di produksi (sampel kecil, Des 2026).
 - Dokumentasi: README final untuk juri (masalah/solusi, diagram komponen Mermaid, tabel produk Twilio yang dipakai, estimasi biaya per panggilan, batasan, status tanpa kode milestone) dan `docs/architecture.md` baru (diagram komponen + sequence satu panggilan, guardrail, keamanan). Klaim usang diperbaiki: mode real belum dirilis (lawan bicara selalu Dana), pencocokan leg AI kini dijelaskan lewat karantina leg telat + cooldown 10 dtk, intake disebut deterministik, serta `BROWSER_BUDGET_USD` dan `BROWSER_TOKENS_PER_IP_PER_DAY` ditambahkan ke daftar guardrail.

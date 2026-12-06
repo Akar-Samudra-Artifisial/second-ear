@@ -4,6 +4,14 @@
   "private": true,
   "description": "Second Ear: a live phone-call coach that whispers to the caller only, via Twilio Conference coaching + ConversationRelay.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Akar-Samudra-Artifisial/second-ear.git"
+  },
+  "homepage": "https://github.com/Akar-Samudra-Artifisial/second-ear#readme",
+  "bugs": {
+    "url": "https://github.com/Akar-Samudra-Artifisial/second-ear/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",

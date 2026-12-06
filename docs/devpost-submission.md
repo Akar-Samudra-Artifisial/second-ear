@@ -74,7 +74,7 @@ Twilio Programmable Voice, TwiML, Twilio ConversationRelay, Twilio Conference an
 * **Browser:** https://second-ear.bayutrisnapati.my.id, press "Call from browser".
 * **What to say:** "I want to cancel my gym membership." Then talk to Dana and listen for whispers.
 * **Limits:** 6 minutes per call, 3 calls per caller per day, 25 calls per day in total, 2 sessions at once, $2 daily budget. If the limit is reached, the call is refused. Please try again the next UTC day.
-* **Repo:** TODO (public URL, license visible).
+* **Repo:** https://github.com/Akar-Samudra-Artifisial/second-ear (MIT license).
 * **Video:** TODO (YouTube link).
 
 ## Track (proposal)
@@ -108,7 +108,7 @@ Hal yang butuh keputusan atau tindakan:
 2. **Kartu `landing.ts:192`** sudah diganti: tidak lagi menjanjikan disclosure otomatis, hanya menyebut Dana (bot AI), pelatih AI yang hanya terdengar olehmu, dan mode panggilan ke pihak nyata belum dirilis.
 3. **Take baru untuk video.** Jangan pakai receipt `Q2ZQBF`: isinya fragmen email pribadi dan salah dengar ASR. Rekam ulang dengan data palsu. Daftar footage ada di `docs/video-script.md`.
 4. **Track:** Track 1 hanya usulan. Cek daftar track resmi di twilio.devpost.com.
-5. **Isi TODO:** URL repo publik (LICENSE terlihat) dan link YouTube.
+5. **Isi TODO:** link YouTube (URL repo publik sudah terisi: https://github.com/Akar-Samudra-Artifisial/second-ear).
 6. **Nomor untuk juri:** pastikan aktif sampai 16 Feb dan kuota harian cukup (juri bisa kena batas 25 panggilan/hari).
 7. **Promo Twilio $25:** minta paling lambat 22 Jan 2027, 12:00 PT bila perlu.
 8. **Angka latensi:** sampel kecil (1 sesi telepon + 1 sesi browser). Bila sempat, ukur lagi sebelum submit; angka di file ini harus diperbarui bila berubah.
