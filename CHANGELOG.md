@@ -14,6 +14,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog, vers
 - Tampilan landing `/` dan tanda terima `/r/:code` dirombak: token warna bersama (`src/web/theme.ts`) dengan mode terang/gelap otomatis, ikon SVG inline, font sistem, fokus keyboard terlihat, dan animasi yang menghormati `prefers-reduced-motion`. CSP dan header tidak berubah.
 - Landing: hero dengan contoh percakapan berbisik, section "How it works" 3 langkah berikon, daftar taktik retensi yang dikenali pelatih, kartu privasi, dan badge ketersediaan (Open / Full today / Unavailable).
 - Panggilan dari browser menampilkan status bertahap (Ready → Connecting → On the call → Ended, plus error) dengan indikator titik dan progres; pesan "Call ended" tidak lagi tertimpa "Ready." saat status di-refresh.
+- Bisikan maksimal 8 kata termasuk label taktik. Label kini dua kata tanpa awalan "Taktik:"/"Tactic:" (mis. "Diskon retensi. Tidak, terima kasih."); tip LLM dipotong hanya di batas kalimat/klausa, bila tidak muat diganti tip playbook pendek. Tip playbook dan checklist dipendekkan.
+- Pelatih tidak lagi mengulang-ulang bisikan: maksimal satu bisikan per giliran Dana, bisikan yang basi (Dana sudah bicara lagi) dibuang, bisikan yang sama baru boleh lagi setelah 3 giliran, dan "minta nomor konfirmasi" tidak dibisikkan lagi setelah nomor diberikan atau Dana pamit.
+- Skrip cadangan Dana melanjutkan ke taktik berikutnya yang belum dipakai (tidak lagi menanyakan alasan yang sudah dijawab), lalu menutup panggilan setelah taktik habis.
+- Saat lawan bicara keluar, panggilan tidak langsung ditutup: recap diputar dulu ke penelepon. Bila penelepon menutup telepon, panggilan langsung berakhir seperti sebelumnya.
+- Callback status conference langsung dibalas 204; penambahan lawan & pelatih berjalan di latar belakang.
+- Nomor telepon di log selalu ditampilkan sebagai `***` + 2–4 digit terakhir; tujuan penelepon/HandoffData tidak lagi dicatat mentah (hanya nama field + panjang).
+- Caller ID kosong/`anonymous`/`unknown` berbagi satu kuota harian dan mendapat pesan sopan bila kuota habis.
+- Bila LLM pelatih gagal atau lebih dari 2,5 dtk, pelatih memakai aturan kata kunci playbook, tetapi tidak lagi mengirim bisikan umum "Tetap tegas. Minta nomor konfirmasi." dan diam setelah pembatalan diproses.
+- Contoh env: `REPO_URL` di `.env.example` dan `deploy/second-ear.env.example` kini berisi URL repo asli, dan `.env.example` mendokumentasikan `SEND_DIGITS_USER` opsional untuk `pnpm call-me`.
 
 ### Added
 - Log latensi satu baris per giliran Dana, mis. `[mock <id>] reply turn 2: llm (1830 ms, filler=no)` (sumber llm/script, ms, apakah kalimat pengisi dipakai; tanpa isi transkrip), sejajar dengan log keputusan pelatih `[coach <id>] decision turn N`.
@@ -35,7 +44,6 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog, vers
 - Penjadwal bisikan: tidak berbisik saat penelepon bicara (menunggu jeda 700 ms), membuang bisikan basi (>6 dtk atau Dana sudah bicara lagi), jeda minimal 8 dtk antar bisikan kecuali yang mendesak.
 - `pnpm simulate --replay [--stub] [--scenario …]`: memutar transkrip skenario (telepon uji 3, biaya pembatalan, penelepon mengalah ke diskon, Dana pamit tanpa nomor konfirmasi, contoh bahasa Inggris) lewat pelatih tanpa Twilio, mencetak keputusan dan latensi per giliran.
 - Log debug `LOG_TRANSCRIPT=1` (default mati, berisi ucapan penelepon): mencatat apa yang didengar leg lawan tiruan dan pelatih (`heard: …`) serta event `interrupt`. Bisikan yang dilewati selalu dicatat beserta alasannya.
-
 - Pelatih membaca ucapan penelepon sendiri: penerimaan tawaran yang eksplisit ("saya terima", "boleh, saya ambil", "oke diskonnya", "I'll take", "I accept") dicatat sebagai `outcome = "accepted-offer"`; pelatih berhenti mendesak pembatalan, memberi satu konfirmasi ringan, lalu saat penutupan meminta harga normal setelah promo, tanggal akhir promo, dan nomor referensi tawaran. Jawaban ragu ("Boleh?", "Dicoba dulu.") hanya mendapat satu bisikan "Masih mau batal? Tegaskan."; "tidak jadi, saya tetap mau batal" mengembalikan alur pembatalan.
 - Skenario replay `accept` (penelepon menerima diskon, dari telepon 2a99dccf9f70) dan `hesitate` (ragu lalu tetap batal); replay gagal bila ada bisikan terkirim lebih dari 8 kata dan mencetak distribusi jumlah kata.
 - Recap lisan di akhir panggilan (M4, tanpa SMS): setelah Dana keluar, pelatih menyebut maksimal 3 poin hasil (batal: nomor konfirmasi dieja, tagihan terakhir, konfirmasi tertulis/petugas; terima tawaran: tawaran, akhir promo + harga setelahnya, nomor referensi; selain itu "belum ada pembatalan" + taktik), lalu kode tanda terima 6 karakter yang dieja dua kali. Konferensi ditutup setelah recap, paling lama 25 dtk setelah Dana keluar.
@@ -51,17 +59,6 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog, vers
 - Cek saldo Twilio tiap 10 menit: di bawah `MIN_BALANCE_USD` (default 3) kill switch otomatis menyala dan dicatat sebagai error (`BALANCE_CHECK=0` untuk mematikan).
 - `GET /api/status` publik: `{open, browser}` tanpa angka sensitif.
 - `setup-twilio --browser` membuat/memperbarui TwiML App `second-ear-browser`; panduan API key dan podman secret `second-ear-twilio-api-secret` di `deploy/README.md`.
-
-### Changed
-- Bisikan maksimal 8 kata termasuk label taktik. Label kini dua kata tanpa awalan "Taktik:"/"Tactic:" (mis. "Diskon retensi. Tidak, terima kasih."); tip LLM dipotong hanya di batas kalimat/klausa, bila tidak muat diganti tip playbook pendek. Tip playbook dan checklist dipendekkan.
-- Pelatih tidak lagi mengulang-ulang bisikan: maksimal satu bisikan per giliran Dana, bisikan yang basi (Dana sudah bicara lagi) dibuang, bisikan yang sama baru boleh lagi setelah 3 giliran, dan "minta nomor konfirmasi" tidak dibisikkan lagi setelah nomor diberikan atau Dana pamit.
-- Skrip cadangan Dana melanjutkan ke taktik berikutnya yang belum dipakai (tidak lagi menanyakan alasan yang sudah dijawab), lalu menutup panggilan setelah taktik habis.
-- Saat lawan bicara keluar, panggilan tidak langsung ditutup: recap diputar dulu ke penelepon. Bila penelepon menutup telepon, panggilan langsung berakhir seperti sebelumnya.
-- Callback status conference langsung dibalas 204; penambahan lawan & pelatih berjalan di latar belakang.
-- Nomor telepon di log selalu ditampilkan sebagai `***` + 2–4 digit terakhir; tujuan penelepon/HandoffData tidak lagi dicatat mentah (hanya nama field + panjang).
-- Caller ID kosong/`anonymous`/`unknown` berbagi satu kuota harian dan mendapat pesan sopan bila kuota habis.
-
-- Bila LLM pelatih gagal atau lebih dari 2,5 dtk, pelatih memakai aturan kata kunci playbook, tetapi tidak lagi mengirim bisikan umum "Tetap tegas. Minta nomor konfirmasi." dan diam setelah pembatalan diproses.
 
 ### Fixed
 - Bisikan pelatih tidak lagi hilang bila Dana sudah bicara lagi sebelum bisikan terkirim (sering di panggilan browser, karena penelepon menjawab cepat dan keputusan pelatih ~1 dtk): bisikan ditahan sampai pelatih memutuskan kalimat Dana yang baru, lalu diganti bisikan giliran baru (tidak pernah dua), dibuang bila pelatih memilih diam, atau dikirim di jeda setelah kalimat baru bila keputusan itu gagal. Bisikan lama tidak pernah terkirim saat keputusan baru masih berjalan, sehingga bisikan baru tidak terbuang cooldown karenanya; setelah relay ditutup tidak ada bisikan atau timer yang tersisa. Bisikan juga langsung dianggap jatuh tempo begitu penelepon bicara setelah kalimat Dana (tidak menunggu estimasi durasi TTS). Batas umur 6 dtk dan cooldown 8 dtk tetap berlaku; log baru `whisper for turn N carried to the pause after turn M` (tanpa isi transkrip).
