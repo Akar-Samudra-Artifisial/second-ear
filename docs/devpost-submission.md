@@ -104,7 +104,7 @@ Track 1: Voice AI Agent. This is a proposal; confirm against the track list on t
 
 Hal yang butuh keputusan atau tindakan:
 
-1. **Kartu privasi `landing.ts:190`** sudah diganti: kini menyatakan kode Second Ear tidak merekam/menyimpan audio, sedangkan Twilio dan layanan AI memproses audio/teks. Pengaturan rekaman di akun/nomor Twilio tetap belum dicek; cek sebelum submit.
+1. **Kartu privasi `landing.ts:190`** sudah diganti: kini menyatakan kode Second Ear tidak merekam/menyimpan audio, sedangkan Twilio dan layanan AI memproses audio/teks. Pengaturan rekaman Twilio **sudah dicek 2026-12-24** (GET read-only via REST API): nomor +16672131860 tanpa recording, 0 Recordings, 0 Transcriptions di akun, TwiML tanpa `<Record>`/transcription. Klaim benar. Opsional: hapus TwiML App lama `earpiece-spike-coach` (URL trycloudflare usang) di Twilio Console.
 2. **Kartu `landing.ts:192`** sudah diganti: tidak lagi menjanjikan disclosure otomatis, hanya menyebut Dana (bot AI), pelatih AI yang hanya terdengar olehmu, dan mode panggilan ke pihak nyata belum dirilis.
 3. **Take baru untuk video.** Jangan pakai receipt `Q2ZQBF`: isinya fragmen email pribadi dan salah dengar ASR. Rekam ulang dengan data palsu. Daftar footage ada di `docs/video-script.md`.
 4. **Track:** Track 1 hanya usulan. Cek daftar track resmi di twilio.devpost.com.
