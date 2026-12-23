@@ -1,5 +1,7 @@
 # Second Ear
 
+[![CI](https://github.com/Akar-Samudra-Artifisial/second-ear/actions/workflows/ci.yml/badge.svg)](https://github.com/Akar-Samudra-Artifisial/second-ear/actions/workflows/ci.yml)
+
 **A coach in your ear during hard phone calls.** You call a Twilio number, tell Second Ear what you
 want, and it puts you on the call together with a whisper-only AI coach that **only you can hear**.
 

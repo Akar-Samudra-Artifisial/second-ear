@@ -25,6 +25,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti Keep a Changelog, vers
 - Contoh env: `REPO_URL` di `.env.example` dan `deploy/second-ear.env.example` kini berisi URL repo asli, dan `.env.example` mendokumentasikan `SEND_DIGITS_USER` opsional untuk `pnpm call-me`.
 
 ### Added
+- CI GitHub Actions (`.github/workflows/ci.yml`): setiap push ke `main` dan pull request menjalankan `pnpm typecheck` dan `pnpm test` di Node 26 + pnpm 11, tanpa secret.
 - Log latensi satu baris per giliran Dana, mis. `[mock <id>] reply turn 2: llm (1830 ms, filler=no)` (sumber llm/script, ms, apakah kalimat pengisi dipakai; tanpa isi transkrip), sejajar dengan log keputusan pelatih `[coach <id>] decision turn N`.
 - Tanda terima kini menampilkan waktu dibuat (UTC), playbook, versi format, tawaran yang diterima, serta jenis dan sumber tiap komitmen (dicatat pelatih / diekstrak AI); semua nilai tetap di-escape.
 - Penelepon ke nomor Twilio disapa AI intake (ConversationRelay) yang menanyakan tujuan, lalu dipindahkan ke Conference per sesi (`se-<sessionId>`).
