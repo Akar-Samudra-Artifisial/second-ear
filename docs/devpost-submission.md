@@ -68,18 +68,36 @@ Twilio Conference coaching is a good fit for a "second ear": one leg can be hear
 
 Twilio Programmable Voice, TwiML, Twilio ConversationRelay, Twilio Conference and Participants API, TwiML Apps, Twilio Voice JavaScript SDK, Twilio Access Tokens, Twilio Calls and Balance APIs, Anthropic Claude, Node.js, TypeScript, Express, WebSocket (`ws`), Cloudflare Turnstile, Mermaid (diagram), Remotion (video).
 
-## Try it
+## Testing instructions for judges
 
-* **Phone:** +1 (667) 213-1860 (free for judges until 16 Feb).
-* **Browser:** https://second-ear.bayutrisnapati.my.id, press "Call from browser".
-* **What to say:** "I want to cancel my gym membership." Then talk to Dana and listen for whispers.
-* **Limits:** 6 minutes per call, 3 calls per caller per day, 25 calls per day in total, 2 sessions at once, $2 daily budget. If the limit is reached, the call is refused. Please try again the next UTC day.
+Twilio products used: Programmable Voice, TwiML, ConversationRelay (three voice legs: intake, practice counterpart, coach), Conference with the Participants API (`coaching=true`), TwiML Apps, and the Voice JavaScript SDK with Access Tokens.
+
+No account or sign-up is needed. Free access is kept until 16 Feb 2027, 17:00 PT.
+
+* **Phone:** call +1 (667) 213-1860 (US number; international rates may apply to your carrier). Use headphones or an earbud so you can hear the whisper clearly.
+* **Browser (no phone needed):** open https://second-ear.bayutrisnapati.my.id and press "Call from browser". Allow the microphone. Headphones are recommended.
+* **What happens:**
+  1. An intake voice asks what you want. Say: "I want to cancel my gym membership."
+  2. You are joined to a call with Dana, a mock retention agent from FlexFit (a fictional brand). Dana offers discounts, a pause, or asks you to cancel in person.
+  3. A coach whispers short tips, eight words at most, spoken as audio that only you can hear (Dana does not hear it). The coach is a text-to-speech voice; whispers are not shown on screen.
+  4. When Dana leaves, the coach speaks a recap and a six-character receipt code. Open https://second-ear.bayutrisnapati.my.id/r/CODE to see the receipt.
+* **Duration:** a call lasts up to 6 minutes. About 2 to 3 minutes is enough to hear the whole flow.
+* **Limits:** 3 calls per caller per day, 25 calls per day in total, 15 browser calls per day, 2 sessions at once, and a $2 daily budget. If a limit is reached, the call gets a polite notice. Please try again after 00:00 UTC.
+* **Not available yet:** calling a real company. The counterpart is always the mock Dana.
 * **Repo:** https://github.com/Akar-Samudra-Artifisial/second-ear (MIT license).
 * **Video:** TODO (YouTube link).
 
-## Track (proposal)
+## Track
 
-Track 1: Voice AI Agent. This is a proposal; confirm against the track list on twilio.devpost.com before submitting.
+Track 1: The Voice AI Agent (recommendation; Bayu to confirm). The project is a voice-first agent that starts from a phone call and runs a call workflow.
+
+## Deadlines
+
+* Submission: 25 Jan 2027, 17:00 PT (26 Jan, 08:00 WIB).
+* Judging: 4 to 16 Feb 2027, 17:00 PT.
+* Winners announced: 19 Feb 2027.
+* Twilio $25 promo: request no later than 22 Jan 2027, 12:00 PT (23 Jan, 03:00 WIB). No fulfilment 23 Dec to 4 Jan.
+* Source: https://twilio.devpost.com/rules
 
 ## Judging criteria, mapped
 
@@ -91,14 +109,19 @@ Track 1: Voice AI Agent. This is a proposal; confirm against the track list on t
 
 ## Submission checklist
 
-- [ ] Repo is public and a LICENSE file is visible on the repo page.
+Submission deadline: **25 Jan 2027, 17:00 PT (26 Jan, 08:00 WIB).** Verified 2026-12-24 unless marked otherwise.
+
+- [x] Repo is public and a LICENSE file (MIT) is detected by GitHub and visible on the repo page.
+- [x] Project is new: first commit `fe49310` is dated 2026-12-06, after the 1 Dec 2026 cutoff.
+- [x] Phone number +1 (667) 213-1860 is `in-use` (voice and SMS) on a Full Twilio account with about $22.90 balance.
+- [x] No SIDs, keys, personal emails or real phone numbers in tracked files or git history (grep and `git log -S`; gitleaks not installed). `.env` and `data/` are not tracked. Twilio recordings: 0, transcriptions: 0.
+- [ ] No personal data, SIDs, or keys in the **video** and in the **pasted text** (not checked yet).
 - [ ] Video is on YouTube, **public**, under 3:00 (target 2:45), English or English subtitles, shows real call footage, no copyrighted music, no third-party trademarks.
-- [ ] Architecture diagram attached (from `docs/architecture.md`).
-- [ ] Phone number +1 (667) 213-1860 is active until 16 Feb, and tested from a different phone.
+- [ ] Architecture diagram attached (optional; from `docs/architecture.md`).
+- [ ] Number tested from a different phone, and kept active until 16 Feb 2027, 17:00 PT.
 - [ ] Text description pasted, with repo URL and video link.
-- [ ] Track chosen (proposal: Track 1).
+- [ ] Track chosen (recommendation: Track 1, The Voice AI Agent).
 - [ ] If needed: request the Twilio $25 promo no later than 22 Jan 2027, 12:00 PT.
-- [ ] No personal data, SIDs, or keys in the repo, the video, or the text.
 
 ## Notes for Bayu (Bahasa Indonesia)
 
@@ -107,8 +130,10 @@ Hal yang butuh keputusan atau tindakan:
 1. **Kartu privasi `landing.ts:190`** sudah diganti: kini menyatakan kode Second Ear tidak merekam/menyimpan audio, sedangkan Twilio dan layanan AI memproses audio/teks. Pengaturan rekaman Twilio **sudah dicek 2026-12-24** (GET read-only via REST API): nomor +16672131860 tanpa recording, 0 Recordings, 0 Transcriptions di akun, TwiML tanpa `<Record>`/transcription. Klaim benar. Opsional: hapus TwiML App lama `earpiece-spike-coach` (URL trycloudflare usang) di Twilio Console.
 2. **Kartu `landing.ts:192`** sudah diganti: tidak lagi menjanjikan disclosure otomatis, hanya menyebut Dana (bot AI), pelatih AI yang hanya terdengar olehmu, dan mode panggilan ke pihak nyata belum dirilis.
 3. **Take baru untuk video.** Jangan pakai receipt `Q2ZQBF`: isinya fragmen email pribadi dan salah dengar ASR. Rekam ulang dengan data palsu. Daftar footage ada di `docs/video-script.md`.
-4. **Track:** Track 1 hanya usulan. Cek daftar track resmi di twilio.devpost.com.
-5. **Isi TODO:** link YouTube (URL repo publik sudah terisi: https://github.com/Akar-Samudra-Artifisial/second-ear).
-6. **Nomor untuk juri:** pastikan aktif sampai 16 Feb dan kuota harian cukup (juri bisa kena batas 25 panggilan/hari).
-7. **Promo Twilio $25:** minta paling lambat 22 Jan 2027, 12:00 PT bila perlu.
-8. **Angka latensi:** sampel kecil (1 sesi telepon + 1 sesi browser). Bila sempat, ukur lagi sebelum submit; angka di file ini harus diperbarui bila berubah.
+4. **Track:** nama resmi Track 1 "The Voice AI Agent" dan Track 2 (persona/karakter fiksi). Rekomendasi: Track 1 (agen voice AI berbasis panggilan). Keputusan akhir milik Anda.
+5. **Jadwal (https://twilio.devpost.com/rules):** submission 25 Jan 2027 17:00 PT (26 Jan 08:00 WIB); judging 4-16 Feb 2027 17:00 PT; pemenang 19 Feb 2027.
+6. **Isi TODO:** link YouTube. Video direkam oleh Anda. (URL repo publik sudah terisi dan terverifikasi publik + MIT.)
+7. **Nomor untuk juri:** pastikan aktif sampai 16 Feb 17:00 PT dan kuota harian cukup (juri bisa kena batas 25 panggilan/hari). Tes dari telepon lain belum dilakukan.
+8. **Promo Twilio $25:** minta paling lambat 22 Jan 2027 12:00 PT (23 Jan 03:00 WIB) bila perlu; tidak ada pemenuhan 23 Des-4 Jan.
+9. **Selesai (2026-12-24):** repo publik + lisensi MIT; commit pertama setelah 1 Des; tidak ada SID/key/email/nomor asli di file ter-track maupun riwayat git. Belum diperiksa: video dan teks yang di-paste.
+10. **Angka latensi:** sampel kecil (1 sesi telepon + 1 sesi browser). Bila sempat, ukur lagi sebelum submit; angka di file ini harus diperbarui bila berubah.
