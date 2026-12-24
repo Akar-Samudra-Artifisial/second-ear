@@ -85,7 +85,7 @@ No account or sign-up is needed. Free access is kept until 16 Feb 2027, 17:00 PT
 * **Limits:** 3 calls per caller per day, 25 calls per day in total, 15 browser calls per day, 2 sessions at once, and a $2 daily budget. If a limit is reached, the call gets a polite notice. Please try again after 00:00 UTC.
 * **Not available yet:** calling a real company. The counterpart is always the mock Dana.
 * **Repo:** https://github.com/Akar-Samudra-Artifisial/second-ear (MIT license).
-* **Video:** TODO (YouTube link).
+* **Video:** https://youtu.be/L3DNg1bpo7c
 
 ## Track
 
@@ -105,7 +105,7 @@ Track 1: The Voice AI Agent (recommendation; Bayu to confirm). The project is a 
 * **Design:** one whisper of eight words at most, spoken at a safe moment, with a spoken recap and a receipt.
 * **Potential Impact:** people who give up on cancellations and refunds by phone.
 * **Innovation/Idea:** a whisper-only coach built from Conference coaching and AI legs.
-* **Presentation:** a 2:45 video with real call footage, a public repo, and an architecture diagram (`docs/architecture.md`).
+* **Presentation:** a 2:47 video with real call footage, a public repo, and an architecture diagram (`docs/architecture.md`).
 
 ## Submission checklist
 
@@ -116,7 +116,7 @@ Submission deadline: **25 Jan 2027, 17:00 PT (26 Jan, 08:00 WIB).** Verified 202
 - [x] Phone number +1 (667) 213-1860 is `in-use` (voice and SMS) on a Full Twilio account with about $22.90 balance.
 - [x] No SIDs, keys, personal emails or real phone numbers in tracked files or git history (grep and `git log -S`; gitleaks not installed). `.env` and `data/` are not tracked. Twilio recordings: 0, transcriptions: 0.
 - [ ] No personal data, SIDs, or keys in the **video** and in the **pasted text** (not checked yet).
-- [ ] Video is on YouTube, **public**, under 3:00 (target 2:45), English or English subtitles, shows real call footage, no copyrighted music, no third-party trademarks.
+- [x] Video is on YouTube (https://youtu.be/L3DNg1bpo7c), **public** (oEmbed check 2026-12-24), under 3:00 (2:47), English or English subtitles, shows real call footage, no copyrighted music, no third-party trademarks.
 - [ ] Architecture diagram attached (optional; from `docs/architecture.md`).
 - [ ] Number tested from a different phone, and kept active until 16 Feb 2027, 17:00 PT.
 - [ ] Text description pasted, with repo URL and video link.
@@ -132,7 +132,7 @@ Hal yang butuh keputusan atau tindakan:
 3. **Take baru untuk video.** Jangan pakai receipt `Q2ZQBF`: isinya fragmen email pribadi dan salah dengar ASR. Rekam ulang dengan data palsu. Daftar footage ada di `docs/video-script.md`.
 4. **Track:** nama resmi Track 1 "The Voice AI Agent" dan Track 2 (persona/karakter fiksi). Rekomendasi: Track 1 (agen voice AI berbasis panggilan). Keputusan akhir milik Anda.
 5. **Jadwal (https://twilio.devpost.com/rules):** submission 25 Jan 2027 17:00 PT (26 Jan 08:00 WIB); judging 4-16 Feb 2027 17:00 PT; pemenang 19 Feb 2027.
-6. **Isi TODO:** link YouTube. Video direkam oleh Anda. (URL repo publik sudah terisi dan terverifikasi publik + MIT.)
+6. **Selesai:** link YouTube terisi (https://youtu.be/L3DNg1bpo7c, publik). (URL repo publik sudah terisi dan terverifikasi publik + MIT.)
 7. **Nomor untuk juri:** pastikan aktif sampai 16 Feb 17:00 PT dan kuota harian cukup (juri bisa kena batas 25 panggilan/hari). Tes dari telepon lain belum dilakukan.
 8. **Promo Twilio $25:** minta paling lambat 22 Jan 2027 12:00 PT (23 Jan 03:00 WIB) bila perlu; tidak ada pemenuhan 23 Des-4 Jan.
 9. **Selesai (2026-12-24):** repo publik + lisensi MIT; commit pertama setelah 1 Des; tidak ada SID/key/email/nomor asli di file ter-track maupun riwayat git. Belum diperiksa: video dan teks yang di-paste.
